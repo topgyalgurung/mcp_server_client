@@ -14,12 +14,12 @@ docs = {
     "spec.txt": "These specifications define the technical requirements for the equipment.",
 }
 
+# MCP tool is a function the model can decide to call
 # tool to read a doc
 @mcp.tool(
     name="read_doc_contents",
     description="Read the contents of a document and return it as a string"
 )
-    
 # tool function
 def read_document(
     doc_id: str  = Field(description="Id of the document to read")
@@ -44,6 +44,8 @@ def edit_document(
     
     docs[doc_id] = docs[doc_id].replace(old_str, new_str)
 
+# resources expose information that the host application can load into context 
+
 # resource to return all doc id's
 @mcp.resource(
     "docs://documents",
@@ -61,6 +63,8 @@ def fetch_doc(doc_id:str) -> str:
     if doc_id not in docs:
         raise ValueError(f"Doc with id {doc_id} not found")
     return docs[doc_id]
+
+# 3. MCP Prompt: reusable prompt template 
 
 # prompt to rewrite a doc in markdown format
 @mcp.prompt(

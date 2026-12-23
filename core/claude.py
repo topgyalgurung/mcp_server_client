@@ -1,7 +1,6 @@
 from anthropic import Anthropic
 from anthropic.types import Message
 
-
 class Claude:
     def __init__(self, model: str):
         self.client = Anthropic()
